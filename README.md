@@ -45,6 +45,21 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 - Persisted-right and key APIs can require signing or entitlements; the examples and tests treat `OSStatus -34018` as an expected environment limitation.
 - `LAPrivateKey::exchange_keys_with_public_key` uses `SecKeyExchangeParameters` for the requested derived-key length and optional shared-info KDF context.
 
+Build a macOS binary that uses this crate with a deployment target of macOS 13.0 or later. The
+Swift bridge uses Swift concurrency. Rust builds binaries for macOS 11.0 on Apple silicon and for
+macOS 10.12 on `x86_64` by default. With these targets, the binary loads the Swift runtime
+through `@rpath` and stops at launch with an error such as
+`Library not loaded: @rpath/libswift_Concurrency.dylib`. Set `MACOSX_DEPLOYMENT_TARGET=13.0` in
+the environment, or set it for the project in `.cargo/config.toml`:
+
+```toml
+[env]
+MACOSX_DEPLOYMENT_TARGET = "13.0"
+```
+
+Cargo does not link the binary again when only this variable changes, so run `cargo clean`
+after you set it.
+
 ## Timeouts, cancellation and dropping
 
 - The synchronous calls that wait for the framework (`LAContext::evaluate_policy`, `evaluate_access_control`, `LARight` / `LAPersistedRight` authorization, the `LARightStore` operations, and the key and secret operations) wait at most `sync_timeout()`, 30 seconds by default. Change it for the whole process with `set_sync_timeout(Some(duration))`, or pass `None` to wait indefinitely. The async API never times out.

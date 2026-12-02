@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- The README tells how to build a binary for macOS 13.0. The Swift bridge retains Swift concurrency for policy evaluation, right authorization and storage, and key operations. A conversion would change how the bridge cancels work and handles late results in these operations. Rust defaults to macOS 11.0 on Apple silicon and macOS 10.12 on `x86_64`. With these targets, the binary loads `libswift_Concurrency` through `@rpath` and stops at launch ([doom-fish/screencapturekit-rs#171](https://github.com/doom-fish/screencapturekit-rs/issues/171)).
+- The build script no longer adds the `usr/lib/swift/macosx` directory of the Xcode toolchain as an rpath. That directory does not contain the Swift runtime libraries. The build script still searches it for the static Swift compatibility libraries ([doom-fish/screencapturekit-rs#171](https://github.com/doom-fish/screencapturekit-rs/issues/171)).
+
 ## [0.5.1] - 2026-11-02
 
 ### Fixed
