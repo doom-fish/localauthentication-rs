@@ -9,7 +9,7 @@ description = "Safe Rust bindings for Apple's LocalAuthentication framework — 
 authors = ["Per Johansson <per@doom.fish>"]
 keywords = ["localauthentication", "biometrics", "touchid", "faceid", "macos"]
 categories = ["api-bindings", "os::macos-apis"]
-rust-version = "1.82"
+rust-version = "1.83"
 readme = "README.md"
 build = "build.rs"
 include = [
@@ -43,7 +43,7 @@ async = []
 
 [dependencies]
 libc = "0.2"
-doom-fish-utils = { path = "../doom-fish-utils", version = ">=0.4.1, <0.5" }
+doom-fish-utils = { path = "../doom-fish-utils", version = "0.5.0" }
 security-rs = { path = "../security-rs", version = ">=0.8, <0.9" }
 zeroize = ">=1.6, <1.9"
 
